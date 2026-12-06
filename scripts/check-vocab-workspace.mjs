@@ -6,7 +6,7 @@ const source=read('vocab-workspace.js'),css=read('vocab-workspace.css');
 new vm.Script(source);
 assert.match(read('app.js'),/'vocab-dictation.js','vocab-workspace.js'/);
 assert.match(read('service-worker.js'),/'\.\/vocab-workspace.js','\.\/vocab-workspace.css'/);
-assert.match(read('index.html'),/vocab-workspace.css\?v=20261206-73/);
+assert.match(read('index.html'),/vocab-workspace.css\?v=20261206-74/);
 assert.match(source,/for\(const name of \['home','dictation','manage'\]\)/);
 for(const id of ['vocabTrainer','vocabQuickTrainer','vocabBrowser','dictationTrainer'])assert.ok(source.includes(id));
 assert.match(source,/attributeFilter:\['style','hidden'\]/);

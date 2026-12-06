@@ -1,5 +1,11 @@
 # Third-party practice content
 
+## User-provided Listening 1518 vocabulary
+
+- Source: user-uploaded `听力常规词汇_1518.csv`. The original upstream source and the meaning of its occurrence fields have not been independently verified.
+- Imported as a separate deck, `ielts_listening_1518`, with 1518 words/phrases and the supplied Chinese meanings. Original row IDs, category, group, parts and passage_count are retained in `sourceRow`.
+- No word forms were merged and no definitions, example sentences or official examination-frequency claims were generated. This does not replace the existing Listening 300 deck or its progress.
+
 ## Sentence dictation practice
 
 - Reused bilingual examples: [kknono668/toeic-vocab-tw](https://huggingface.co/datasets/kknono668/toeic-vocab-tw), CC BY-SA 4.0; examples are already included in the existing TOEIC vocabulary data. The sentence-completion adapter blanks exact target-word occurrences and preserves the original English sentence and Chinese translation.

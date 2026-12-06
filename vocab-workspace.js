@@ -23,6 +23,7 @@
   const trainers={choice:get('vocabTrainer'),quick:get('vocabQuickTrainer'),browse:get('vocabBrowser'),dictation:get('dictationTrainer')};
   Object.values(trainers).forEach(node=>focus.append(node));page.append(focus);
   let tab='home',lastFocus='';
+  const requestedId=new URLSearchParams(location.search).get('deck'),requestedDeck=BUILTIN_VOCAB[requestedId];
   function choose(name){tab=name;sync()}
   function sync(){
     const active=['dictation','quick','browse','choice'].find(name=>{const node=trainers[name];return !node.hidden&&node.style.display!=='none'})||'';
@@ -33,7 +34,7 @@
     for(const [name,node]of Object.entries(trainers))node.classList.toggle('workspace-active-exercise',name===active);
     header.querySelectorAll('[data-workspace]').forEach(button=>{const selected=button.dataset.workspace===tab;button.classList.toggle('selected',selected);button.setAttribute('aria-current',selected?'page':'false')});
     const deck=typeof activeVocabDeck==='function'?activeVocabDeck():null;
-    get('workspaceResumeTitle').textContent=deck?.title||'从雅思听力 300 开始';
+    get('workspaceResumeTitle').textContent=requestedDeck?.title||deck?.title||'从雅思听力 300 开始';
     if(active&&active!==lastFocus&&page.classList.contains('active'))page.scrollIntoView({block:'start'});
     lastFocus=active;
   }
@@ -41,7 +42,7 @@
   back.onclick=()=>{const exits={choice:'exitVocabTrain',quick:'exitVocabQuick',browse:'closeVocabBrowser',dictation:'dictationExit'};get(exits[page.dataset.exercise])?.click();sync()};
   get('workspaceContinue').onclick=async()=>{
     const button=get('workspaceContinue');button.disabled=true;
-    try{const id=state.vocab.activeDeck||'ielts_listening_300';const deck=state.vocab.decks.find(item=>item.id===id)||builtinDeckCache.get(id)||await ensureBuiltinDeck(id);if(deck)startVocabContinue(deck.id)}catch{toast('暂时无法载入词库，请联网后重试')}finally{button.disabled=false;sync()}
+    try{const id=requestedDeck?.id||state.vocab.activeDeck||'ielts_listening_300';const deck=state.vocab.decks.find(item=>item.id===id)||builtinDeckCache.get(id)||await ensureBuiltinDeck(id);if(deck)startVocabContinue(deck.id)}catch{toast('暂时无法载入词库，请联网后重试')}finally{button.disabled=false;sync()}
   };
   if(typeof openVocabDictation==='function'){const original=openVocabDictation;openVocabDictation=function(...args){choose('dictation');return original(...args)}}
   if(new URLSearchParams(location.search).get('practice')==='dictation')tab='dictation';
